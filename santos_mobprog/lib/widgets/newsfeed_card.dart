@@ -9,6 +9,7 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final int numOfLikes;
   final bool hasImage;
+  final String? imageUrl;
 
   const NewsFeedCard({
     super.key,
@@ -17,6 +18,7 @@ class NewsFeedCard extends StatelessWidget {
     this.numOfLikes = 0,
     this.hasImage = false,
     required this.date,
+    this.imageUrl,
   });
 
   @override
@@ -34,11 +36,11 @@ class NewsFeedCard extends StatelessWidget {
                 // Enhancement 2: User profile avatar
                 CircleAvatar(
                   radius: ScreenUtil().setSp(20),
-                  backgroundImage: const NetworkImage('https://picsum.photos/150'),
+                  backgroundImage: const NetworkImage(
+                    'https://picsum.photos/150',
+                  ),
                 ),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -57,9 +59,7 @@ class NewsFeedCard extends StatelessWidget {
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
+                        SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
@@ -84,14 +84,12 @@ class NewsFeedCard extends StatelessWidget {
             // Enhancement 1: Dynamic Image widget
             hasImage == true
                 ? Image.network(
-                    'https://picsum.photos/600/350',
+                    imageUrl ?? 'https://picsum.photos/600/350',
                     width: double.infinity,
                     height: ScreenUtil().setHeight(200),
                     fit: BoxFit.cover,
                   )
-                : SizedBox(
-                    height: ScreenUtil().setHeight(1),
-                  ),
+                : SizedBox(height: ScreenUtil().setHeight(1)),
             // Enhancement 3: Widget-based Like, Comment, and Share buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -120,14 +118,19 @@ class NewsFeedCard extends StatelessWidget {
                 // Enhancement 2: Comment bar avatar
                 CircleAvatar(
                   radius: ScreenUtil().setSp(14),
-                  backgroundImage: const NetworkImage('https://picsum.photos/150'),
+                  backgroundImage: const NetworkImage(
+                    'https://picsum.photos/150',
+                  ),
                 ),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
-                    padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
+                    padding: EdgeInsets.fromLTRB(
+                      ScreenUtil().setSp(10),
+                      0,
+                      0,
+                      0,
+                    ),
                     alignment: Alignment.centerLeft,
                     height: ScreenUtil().setHeight(35),
                     decoration: BoxDecoration(
@@ -145,9 +148,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(
-              height: ScreenUtil().setHeight(10),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(10)),
             CustomFont(
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
@@ -177,10 +178,7 @@ class _ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton.icon(
       onPressed: onPressed,
-      icon: Icon(
-        icon,
-        color: FB_DARK_PRIMARY,
-      ),
+      icon: Icon(icon, color: FB_DARK_PRIMARY),
       label: CustomFont(
         text: label,
         fontSize: ScreenUtil().setSp(12),
