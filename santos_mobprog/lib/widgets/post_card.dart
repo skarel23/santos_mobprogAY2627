@@ -3,15 +3,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
   final String? imageUrl;
+  final String? profileImageUrl;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -19,10 +20,76 @@ class NewsFeedCard extends StatelessWidget {
     this.hasImage = false,
     required this.date,
     this.imageUrl,
+    this.profileImageUrl,
   });
+
+  // Helper to resolve Network, Asset, or Empty fallback for CircleAvatar
+  ImageProvider? _getProfileImage(String? path) {
+    if (path == null || path.trim().isEmpty) {
+      return null;
+    }
+    if (path.startsWith('http')) {
+      return NetworkImage(path);
+    }
+    return AssetImage(path);
+  }
+
+  // Helper to render Network, Asset, or Empty fallback for Post Image
+  Widget _buildPostImage() {
+    final String path = imageUrl?.trim() ?? '';
+
+    // Hide if neither hasImage is true nor a valid imageUrl is provided
+    if (!hasImage && path.isEmpty) {
+      return SizedBox(height: ScreenUtil().setHeight(1));
+    }
+
+    // Fallback when hasImage is true but imageUrl is empty
+    if (path.isEmpty) {
+      return Container(
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        color: Colors.grey[200],
+        child: Icon(
+          Icons.image_not_supported,
+          size: ScreenUtil().setSp(40),
+          color: Colors.grey,
+        ),
+      );
+    }
+
+    if (path.startsWith('http')) {
+      return Image.network(
+        path,
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: double.infinity,
+          height: ScreenUtil().setHeight(200),
+          color: Colors.grey[200],
+          child: const Icon(Icons.broken_image, color: Colors.grey),
+        ),
+      );
+    }
+
+    return Image.asset(
+      path,
+      width: double.infinity,
+      height: ScreenUtil().setHeight(200),
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => Container(
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        color: Colors.grey[200],
+        child: const Icon(Icons.broken_image, color: Colors.grey),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final ImageProvider? avatarImage = _getProfileImage(profileImageUrl);
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -33,12 +100,17 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                // Enhancement 2: User profile avatar
                 CircleAvatar(
                   radius: ScreenUtil().setSp(20),
-                  backgroundImage: const NetworkImage(
-                    'https://picsum.photos/150',
-                  ),
+                  backgroundColor: Colors.grey[300],
+                  backgroundImage: avatarImage,
+                  child: avatarImage == null
+                      ? Icon(
+                          Icons.person,
+                          color: Colors.grey[700],
+                          size: ScreenUtil().setSp(20),
+                        )
+                      : null,
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
@@ -74,23 +146,13 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // Post Content
             CustomFont(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // Enhancement 1: Dynamic Image widget
-            hasImage == true
-                ? Image.network(
-                    imageUrl ?? 'https://picsum.photos/600/350',
-                    width: double.infinity,
-                    height: ScreenUtil().setHeight(200),
-                    fit: BoxFit.cover,
-                  )
-                : SizedBox(height: ScreenUtil().setHeight(1)),
-            // Enhancement 3: Widget-based Like, Comment, and Share buttons
+            _buildPostImage(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -98,7 +160,7 @@ class NewsFeedCard extends StatelessWidget {
                   icon: Icons.thumb_up,
                   label: numOfLikes.toString(),
                   onPressed: () {
-                    print('Liked');
+                    debugPrint('Liked');
                   },
                 ),
                 _ActionButton(
@@ -115,12 +177,17 @@ class NewsFeedCard extends StatelessWidget {
             ),
             Row(
               children: [
-                // Enhancement 2: Comment bar avatar
                 CircleAvatar(
                   radius: ScreenUtil().setSp(14),
-                  backgroundImage: const NetworkImage(
-                    'https://picsum.photos/150',
-                  ),
+                  backgroundColor: Colors.grey[300],
+                  backgroundImage: avatarImage,
+                  child: avatarImage == null
+                      ? Icon(
+                          Icons.person,
+                          color: Colors.grey[700],
+                          size: ScreenUtil().setSp(14),
+                        )
+                      : null,
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
@@ -162,7 +229,6 @@ class NewsFeedCard extends StatelessWidget {
   }
 }
 
-// Enhancement 3: Reusable widget for post action buttons
 class _ActionButton extends StatelessWidget {
   final IconData icon;
   final String label;

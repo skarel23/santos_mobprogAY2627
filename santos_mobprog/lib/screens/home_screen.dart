@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 import '../widgets/custom_font.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,7 +17,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  final List<String> _titles = const ['RelConnect', 'Notifications', 'Profile'];
+  final List<String> _titles = const [
+    'PesBuk',
+    'Notifications',
+    'Karel Santos',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -38,30 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: <Widget>[
           const NewsFeedScreen(),
           const NotificationScreen(),
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.account_circle,
-                  size: ScreenUtil().setSp(80),
-                  color: FB_PRIMARY,
-                ),
-                SizedBox(height: ScreenUtil().setHeight(10)),
-                CustomFont(
-                  text: 'Karel Alwina M. Santos',
-                  fontSize: ScreenUtil().setSp(20),
-                  color: FB_DARK_PRIMARY,
-                  fontWeight: FontWeight.bold,
-                ),
-                CustomFont(
-                  text: 'BSIT-MWA | INF241',
-                  fontSize: ScreenUtil().setSp(14),
-                  color: Colors.grey,
-                ),
-              ],
-            ),
-          ),
+          const ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

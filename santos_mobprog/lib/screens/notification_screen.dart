@@ -1,4 +1,4 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,104 +12,124 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen> {
   final notifications = const [
     {
-      'name': 'Ma. Roselyn Angela Sapno',
+      'name': 'Galicia',
       'post': 'Sprint Update',
       'description': 'Liked your post on the newsfeed.',
+      'imageUrl': 'https://picsum.photos/id/1005/200/200',
     },
     {
-      'name': 'Khloe Balallo',
+      'name': 'Rachel',
       'post': 'UI Mockup',
       'description': 'Commented: "Love the new color palette!"',
+      'imageUrl': 'https://picsum.photos/id/1011/200/200',
     },
     {
-      'name': 'Anne Camille Umali',
+      'name': 'AC',
       'post': 'Lab 2A Docs',
       'description': 'Mentioned you in a comment.',
+      'imageUrl': '',
     },
     {
-      'name': 'Roselle Garcera',
+      'name': 'Jhecee',
       'post': 'Flutter Hot Reload',
       'description': 'Shared your post to their timeline.',
+      'imageUrl': 'https://picsum.photos/id/1012/200/200',
     },
     {
-      'name': 'Cyrus Robles',
+      'name': 'Angeline',
       'post': 'Kamusta',
       'description': 'Reacted to your recent status update.',
+      'imageUrl': 'https://picsum.photos/id/1027/200/200',
     },
     {
-      'name': 'Roben Juanatas',
+      'name': 'Deo',
       'post': 'ICpEP-NCR Event',
       'description': 'Invited you to an upcoming tech talk.',
+      'imageUrl': '',
     },
     {
-      'name': 'Andyline Benitez',
+      'name': 'Khloe',
       'post': 'Widget Refactor',
       'description': 'Liked your comment on their post.',
+      'imageUrl': 'https://picsum.photos/id/1062/200/200',
     },
     {
       'name': 'NU Manila CCIT',
       'post': 'Lab Reminder',
       'description': 'Posted a new announcement in your group.',
+      'imageUrl': 'assets/images/NUCCITLogo_Black.png',
     },
     {
       'name': 'Rel Devlog',
       'post': 'Build Milestone',
       'description': 'Tagged you in a project update.',
+      'imageUrl': 'assets/images/owl.jpg',
     },
     {
-      'name': 'Mico Santos',
+      'name': 'Charles',
       'post': 'Short Film Teaser',
       'description': 'Commented: "Clean layout and smooth scroll!"',
+      'imageUrl': 'https://picsum.photos/id/1074/200/200',
     },
     {
-      'name': 'Steph Reyes',
+      'name': 'Dominic',
       'post': 'Campus Shoot',
       'description': 'Liked your photo post.',
+      'imageUrl': 'https://picsum.photos/id/1084/200/200',
     },
     {
-      'name': 'Owi Cruz',
+      'name': 'Roselyn',
       'post': 'Database Review',
       'description': 'Sent you a connection request.',
+      'imageUrl': '',
     },
     {
-      'name': 'Sofia Mendoza',
+      'name': 'Angela',
       'post': 'Study Group',
       'description': 'Replied to your thread.',
+      'imageUrl': 'https://picsum.photos/id/237/200/200',
     },
     {
-      'name': 'Liam Navarro',
+      'name': 'Erika',
       'post': 'Git Workflow',
       'description': 'Liked your post about branch management.',
+      'imageUrl': 'https://picsum.photos/id/338/200/200',
     },
     {
-      'name': 'Chloe Villanueva',
+      'name': 'Jaymie',
       'post': 'Design System',
       'description': 'Saved your post to their collection.',
+      'imageUrl': 'https://picsum.photos/id/342/200/200',
     },
     {
-      'name': 'Ethan Morales',
+      'name': 'Julianna',
       'post': 'Mobile Dev Tips',
       'description': 'Commented: "ListView.builder works great!"',
+      'imageUrl': '',
     },
     {
-      'name': 'Hannah Lim',
+      'name': 'Zaira',
       'post': 'Hackathon Prep',
       'description': 'Mentioned you in a team discussion.',
+      'imageUrl': 'https://picsum.photos/id/433/200/200',
     },
     {
-      'name': 'Noah Bautista',
+      'name': 'Princess',
       'post': 'Code Review',
       'description': 'Reacted with ❤️ to your update.',
+      'imageUrl': 'https://picsum.photos/id/447/200/200',
     },
     {
-      'name': 'Maya Torres',
+      'name': 'Chinie',
       'post': 'UI/UX Showcase',
       'description': 'Followed your profile updates.',
+      'imageUrl': 'https://picsum.photos/id/453/200/200',
     },
     {
-      'name': 'Lucas Garcia',
+      'name': 'Angelo',
       'post': 'Final Defense',
       'description': 'Liked your milestone post.',
+      'imageUrl': 'https://picsum.photos/id/473/200/200',
     },
   ];
 
@@ -123,10 +143,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = notifications[index];
-          return notif.Notification(
+          return notif.CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            imageUrl: item['imageUrl'] ?? '',
           );
         },
       ),
