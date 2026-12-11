@@ -219,6 +219,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               'BS Information Technology (Mobile and Web Applications)',
           imageUrl: 'assets/images/NUCCITLogo_Black.png',
           atProfile: true,
+          date: 'Present',
+          numOfLikes: 0,
         ),
         CustomInformation(
           name: 'Interests',
@@ -226,6 +228,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           description: 'Flutter, Dart, Photography, and Graphic Design',
           imageUrl: 'https://picsum.photos/id/1062/200/200',
           atProfile: true,
+          date: 'Present',
+          numOfLikes: 0,
         ),
         CustomInformation(
           name: 'Lives in',
@@ -233,6 +237,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           description: 'Current City',
           icon: Icon(Icons.location_on, size: ScreenUtil().setSp(35)),
           atProfile: true,
+          date: 'Present',
+          numOfLikes: 0,
         ),
       ],
     );

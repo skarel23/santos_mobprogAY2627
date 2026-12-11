@@ -8,7 +8,7 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final posts = [
       {
-        'userName': 'Honey Bench Alcantara',
+        'userName': 'Karel Alwina M. Santos',
         'postContent': 'Testing out ListView',
         'numOfLikes': 143,
         'date': 'November 24',
@@ -17,7 +17,7 @@ class NewsFeedScreen extends StatelessWidget {
         'profileImageUrl': 'https://picsum.photos/seed/avatar1/150',
       },
       {
-        'userName': 'Galicia',
+        'userName': 'Gel',
         'postContent':
             'Sprint planning done! Now onto the next set of features for our app.',
         'numOfLikes': 98,
@@ -26,14 +26,14 @@ class NewsFeedScreen extends StatelessWidget {
         'profileImageUrl': 'https://picsum.photos/seed/avatar2/150',
       },
       {
-        'userName': 'Rachel',
+        'userName': 'Peter',
         'postContent':
             'Dark mode color palettes and clean typography always hit different.',
         'numOfLikes': 215,
         'date': 'November 22',
         'hasImage': true,
         'imageUrl': 'https://picsum.photos/seed/design2/600/350',
-        'profileImageUrl': '', // Empty fallback avatar
+        'profileImageUrl': '',
       },
       {
         'userName': 'AC',
@@ -45,7 +45,7 @@ class NewsFeedScreen extends StatelessWidget {
         'profileImageUrl': 'https://picsum.photos/seed/avatar4/150',
       },
       {
-        'userName': 'Jhecee',
+        'userName': 'JM',
         'postContent':
             'Late-night debugging session fueled by iced coffee and Flutter hot reload.',
         'numOfLikes': 164,
@@ -55,15 +55,15 @@ class NewsFeedScreen extends StatelessWidget {
         'profileImageUrl': 'https://picsum.photos/seed/avatar5/150',
       },
       {
-        'userName': 'Angeline',
+        'userName': 'Rogue',
         'postContent': 'Kamusta everyone! Keep pushing your commits regularly.',
         'numOfLikes': 120,
         'date': 'November 19',
         'hasImage': false,
-        'profileImageUrl': '', // Empty fallback avatar
+        'profileImageUrl': '',
       },
       {
-        'userName': 'Deo',
+        'userName': 'Andy',
         'postContent': 'Kicking off the holiday season with ICpEP-NCR!',
         'numOfLikes': 250,
         'date': 'November 18',
@@ -87,7 +87,7 @@ class NewsFeedScreen extends StatelessWidget {
         'numOfLikes': 310,
         'date': 'November 16',
         'hasImage': true,
-        'imageUrl': 'assets/images/NUCCITLogo_Black.png', // Asset image
+        'imageUrl': 'assets/images/NUCCITLogo_Black.png',
         'profileImageUrl': 'assets/images/NUCCITLogo_Black.png',
       },
       {
@@ -97,8 +97,8 @@ class NewsFeedScreen extends StatelessWidget {
         'numOfLikes': 189,
         'date': 'November 15',
         'hasImage': true,
-        'imageUrl': 'assets/images/owl.jpg', // Asset image
-        'profileImageUrl': '', // Empty fallback avatar
+        'imageUrl': 'assets/images/owl.jpg',
+        'profileImageUrl': '',
       },
     ];
 
